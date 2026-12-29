@@ -1189,6 +1189,13 @@ body::after {
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
+/* A second employer opens its own chapter below the previous one's rows */
+.xp-list + .experience__company {
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+  border-top: 1px solid var(--line-1);
+}
+
 .experience__logo {
   width: 72px; height: 72px;
   background: var(--raise);
@@ -1205,7 +1212,7 @@ body::after {
 .experience__company-name {
   font-size: clamp(2rem, 5.5vw, 3.75rem);
   font-weight: var(--fw-black);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
   line-height: 1;
   margin-bottom: 0.5rem;
 }
