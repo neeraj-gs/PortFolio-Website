@@ -1490,39 +1490,6 @@ body::after {
 }
 .about__text strong { color: var(--ink-1); font-weight: var(--fw-semi); }
 
-/* Giant standalone stat — the one number that defines the work */
-.about__stat {
-  max-width: 800px;
-  margin: 0 auto clamp(2.5rem, 6vw, 4rem);
-  display: flex;
-  align-items: baseline;
-  gap: clamp(1rem, 3vw, 2rem);
-  border-top: 1px solid var(--line-1);
-  border-bottom: 1px solid var(--line-1);
-  padding-block: clamp(1.25rem, 3vw, 2rem);
-}
-
-.about__stat-num {
-  font-family: var(--display);
-  font-size: clamp(4rem, 12vw, 8.5rem);
-  font-weight: var(--fw-black);
-  letter-spacing: -0.06em;
-  color: var(--amber);
-  line-height: 0.9;
-  text-shadow: 0 0 60px var(--amber-glow);
-}
-.about__stat-plus { font-size: 0.45em; vertical-align: super; color: var(--flux); }
-
-.about__stat-label {
-  font-family: var(--mono);
-  font-size: clamp(0.72rem, 1.4vw, 0.85rem);
-  color: var(--ink-2);
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  max-width: 220px;
-  line-height: 1.7;
-}
-
 .about__cta {
   display: flex;
   justify-content: center;
