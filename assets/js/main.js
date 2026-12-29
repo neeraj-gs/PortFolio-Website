@@ -126,10 +126,10 @@
 
   /*=============== ACTIVE NAV LINK + HUD INDEX ===============*/
   var hudIndex = document.getElementById('hud-index');
-  var SECTION_ORDER = ['home', 'experience', 'about', 'projects', 'edge', 'skills', 'contact'];
+  var SECTION_ORDER = ['home', 'experience', 'about', 'projects', 'skills', 'contact'];
   var SECTION_NAMES = {
     home: 'Home', experience: 'Experience', about: 'About', projects: 'Projects',
-    edge: 'The Edge', skills: 'Skills', contact: 'Contact'
+    skills: 'Skills', contact: 'Contact'
   };
 
   var navLinks = {};
@@ -249,6 +249,21 @@
   }, { threshold: 0.5 });
 
   document.querySelectorAll('.counter').forEach(function (el) { counterObs.observe(el); });
+
+  /*=============== CURRENT ROLE DURATION ===============*/
+  // Counts both the first and the current month, as the past roles do, so
+  // the label never goes stale. The HTML carries a fallback for no-JS.
+  document.querySelectorAll('[data-since]').forEach(function (el) {
+    var since = el.getAttribute('data-since').split('-');
+    var now = new Date();
+    var total = (now.getFullYear() - since[0]) * 12 + (now.getMonth() + 1 - since[1]) + 1;
+    if (!(total > 0)) return;
+    var yrs = Math.floor(total / 12);
+    var mos = total % 12;
+    el.textContent = yrs
+      ? yrs + (yrs > 1 ? ' yrs' : ' yr') + (mos ? ' ' + mos + (mos > 1 ? ' mos' : ' mo') : '')
+      : mos + (mos > 1 ? ' months' : ' month');
+  });
 
   /*=============== EDGE CONSOLE ===============*/
   // Twenty-five disciplines share one readout: the index stays a single

@@ -296,7 +296,7 @@ body::after {
   display: block;
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, var(--amber), var(--flux));
+  background: var(--amber);
   transform-origin: left;
   animation: bootFill 1s var(--swift) forwards;
 }
@@ -363,7 +363,7 @@ body::after {
   display: block;
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, var(--amber), var(--flux) 70%, var(--violet));
+  background: var(--amber);
   transform: scaleX(0);
   transform-origin: left;
   will-change: transform;
@@ -500,11 +500,10 @@ body::after {
 .link-accent:hover { background-size: 0% 1px; }
 
 .experience__header, .about__header, .projects__header,
-.edge__header, .skills__header {
+.skills__header {
   text-align: center;
   margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
 }
-.edge__header { margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem); }
 
 /*===============================================================
    MOTION SYSTEM
@@ -1205,10 +1204,8 @@ body::after {
   gap: clamp(1rem, 2.5vw, 1.75rem);
   padding: clamp(1.25rem, 3vw, 2.25rem);
 }
-.job--now .job__head { padding-bottom: 0; }
+.job__head { background: var(--glass); border-bottom: 1px solid var(--line-2); }
 .job--past .job__head {
-  background: var(--glass);
-  border-bottom: 1px solid var(--line-2);
   padding-block: clamp(1.1rem, 2.2vw, 1.5rem);
 }
 
@@ -1247,12 +1244,6 @@ body::after {
 }
 .job__dates { color: var(--ink-1); font-weight: var(--fw-medium); }
 
-/* Lines up under the company name: padding + logo + gap */
-.job__body {
-  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem);
-  padding-left: calc(clamp(1.25rem, 3vw, 2.25rem) + 72px + clamp(1rem, 2.5vw, 1.75rem));
-}
-
 .experience__before {
   margin: clamp(2.5rem, 6vw, 4rem) 0 1rem;
   font-family: var(--display);
@@ -1285,6 +1276,12 @@ body::after {
   background: var(--line-3);
 }
 .xp-row:last-child::before { display: none; }
+/* The current role is still running, so its rail trails off instead of stopping */
+.job--now .xp-row:last-child::before {
+  display: block;
+  bottom: 0;
+  background: linear-gradient(var(--amber), transparent);
+}
 .xp-row::after {
   content: '';
   position: absolute;
@@ -1293,6 +1290,7 @@ body::after {
   border-radius: 50%;
   background: var(--ink-2);
 }
+.job--now .xp-row::after { background: var(--amber); box-shadow: 0 0 0 4px var(--amber-glow); }
 
 .xp-row__side {
   display: flex;
@@ -1436,7 +1434,6 @@ body::after {
   .job__head { grid-template-columns: auto minmax(0, 1fr); }
   .job__when { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 0.75rem; }
   .job--now .experience__logo { width: 56px; height: 56px; padding: 7px; border-radius: 15px; }
-  .job__body { padding-left: clamp(1.25rem, 3vw, 2.25rem); }
 }
 
 @media (max-width: 480px) {
@@ -1868,7 +1865,16 @@ body::after {
    rows on the right. Whichever rows cross the middle of the
    viewport light up, so scrolling works like a reading playhead.
 ===============================================================*/
-.edge { background: var(--surface-b); padding-block: clamp(3rem, 6vw, 5.5rem); }
+/* Lives inside About: the intro says who, this says why */
+.about__edge { scroll-margin-top: 6rem; }
+.about__edge-title {
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: var(--fw-black);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-align: center;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
 
 /*=============== MYTH STRIP — the ideas this section throws out ===============*/
 .edge__myths {
@@ -2020,7 +2026,7 @@ body::after {
   width: 100%;
   font-size: 0.72rem;
   line-height: 1.6;
-  color: var(--ink-3);
+  color: var(--ink-2);
   margin-top: 0.15rem;
 }
 
@@ -2096,7 +2102,8 @@ body::after {
   .console__grid { grid-template-columns: 1fr; row-gap: 1rem; }
   .console { padding: 0.9rem; }
   .disc { flex-wrap: wrap; padding: 0.5rem 0.45rem; }
-  .disc__desc { display: block !important; }
+  /* Names only until tapped: 25 open descriptions is a wall of text on a phone */
+  .js .disc.is-active .disc__desc { display: block; }
   .console__readout { display: none; }
 }
 

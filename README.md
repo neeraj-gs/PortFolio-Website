@@ -32,7 +32,7 @@ This portfolio highlights my professional experience, technical skills, and feat
 - **Experience** - Professional work history at Crediflow AI and Penomo
 - **About** - Background and specializations
 - **Projects** - Featured work with live demos
-- **Skills** - Technical expertise across Frontend, Backend, Blockchain, Databases, DevOps & AI
+- **Skills** - Technical expertise across Frontend, Backend, Blockchain, Databases & AI
 - **Contact** - Get in touch form and social links
 
 ## Contact
