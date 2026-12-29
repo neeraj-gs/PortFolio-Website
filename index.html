@@ -183,7 +183,7 @@
          </div>
       </section>
 
-      <!--==================== EXPERIENCE — floating deck, editorial rows ====================-->
+      <!--==================== EXPERIENCE — one framed block per employer ====================-->
       <section class="experience section panel scene" id="experience">
          <span class="scene__num" aria-hidden="true">02</span>
          <div class="container">
@@ -192,33 +192,26 @@
                <h2 class="section__title" data-split-words>Work Experience</h2>
             </div>
 
-            <div class="experience__company reveal">
-               <div class="experience__logo">
-                  <img src="./assets/img/crediflow_logo.png" alt="Crediflow AI">
-               </div>
-               <div class="experience__company-body">
-                  <h3 class="experience__company-name">Crediflow AI</h3>
-                  <p class="experience__company-desc">AI Credit Infrastructure for Commercial Lending &amp; Banks</p>
-                  <div class="experience__meta">
-                     <span><i class="ri-calendar-line"></i> Oct 2026 - Present</span>
-                     <span><i class="ri-building-line"></i> Fintech / Commercial Lending</span>
+            <article class="job job--now reveal">
+               <header class="job__head">
+                  <div class="experience__logo">
+                     <img src="./assets/img/crediflow_logo.png" alt="">
                   </div>
-               </div>
-            </div>
-
-            <div class="xp-list stagger">
-               <article class="xp-row xp-row--current">
-                  <span class="xp-row__ghost" aria-hidden="true">2026</span>
-                  <div class="xp-row__side">
+                  <div class="job__id">
+                     <h3 class="job__company">Crediflow AI</h3>
+                     <p class="job__tagline">AI Credit Infrastructure for Commercial Lending &amp; Banks</p>
+                  </div>
+                  <div class="job__when">
                      <span class="experience__badge">Current</span>
-                     <span class="xp-row__date"><i class="ri-calendar-line"></i> Oct 2026 - Present</span>
+                     <span class="job__dates">Oct 2026 - Present</span>
                   </div>
-                  <div class="xp-row__main">
-                     <h4 class="xp-row__title">Founding Product Engineer</h4>
-                     <p class="xp-row__desc">
+               </header>
+               <div class="job__body">
+                  <h4 class="xp-row__title">Founding Product Engineer</h4>
+                  <p class="xp-row__desc">
                         I work across product and engineering at <strong>Crediflow AI</strong>, which takes the manual, document-heavy work out of commercial lending. The platform covers the life of a loan, from origination and financial spreading to underwriting and portfolio monitoring, so lenders close deals faster while their credit team keeps the final say.
                      </p>
-                     <div class="experience__tags">
+                  <div class="experience__tags">
                         <span>Product Engineering</span>
                         <span>AI Agents</span>
                         <span>Document AI</span>
@@ -226,121 +219,119 @@
                         <span>Credit Underwriting</span>
                         <span>Portfolio Monitoring</span>
                      </div>
-                  </div>
-               </article>
-            </div>
-
-            <div class="experience__company reveal">
-               <div class="experience__logo">
-                  <img src="./assets/img/penomo_logo.jpeg" alt="Penomo">
                </div>
-               <div class="experience__company-body">
-                  <h3 class="experience__company-name">Penomo</h3>
-                  <p class="experience__company-desc">The AI-Native Operating System for Intelligent Private Credit</p>
-                  <div class="experience__meta">
-                     <span><i class="ri-calendar-line"></i> Mar 2024 - Sep 2026</span>
-                     <span><i class="ri-map-pin-line"></i> Remote</span>
-                     <span><i class="ri-building-line"></i> Fintech / Infrastructure Credit</span>
+            </article>
+
+            <p class="experience__before reveal">Previously</p>
+
+            <article class="job job--past reveal">
+               <header class="job__head">
+                  <div class="experience__logo">
+                     <img src="./assets/img/penomo_logo.jpeg" alt="">
                   </div>
+                  <div class="job__id">
+                     <h3 class="job__company">Penomo</h3>
+                     <p class="job__tagline">The AI-Native Operating System for Intelligent Private Credit</p>
+                  </div>
+                  <div class="job__when">
+                     <span class="job__dates">Mar 2024 - Sep 2026</span>
+                     <span class="job__place">Remote</span>
+                  </div>
+               </header>
+               <div class="xp-list">
+                  <article class="xp-row">
+                     <div class="xp-row__side">
+                        <span class="experience__duration">1 yr 7 mos</span>
+                        <span class="xp-row__date"><i class="ri-calendar-line"></i> Mar 2025 - Sep 2026</span>
+                        <span class="xp-row__date"><i class="ri-briefcase-line"></i> Full-time</span>
+                     </div>
+                     <div class="xp-row__main">
+                        <h4 class="xp-row__title">Product Manager</h4>
+                        <p class="xp-row__desc">
+                           I owned the entire product and roadmap for <strong>CredOS</strong>, Penomo's AI-native operating system for intelligent private credit, and ran delivery end to end, from customer discovery to production, across US and EU with full data residency.
+                        </p>
+                        <ul class="xp-row__points">
+                           <li>Built self-learning agents that improve on real usage, cutting deal sourcing by <strong>70%</strong> and underwriting by <strong>50%</strong>.</li>
+                           <li>Shipped OCR and data-room intelligence that turns teasers, memorandums and full data rooms into structured, queryable deal intelligence.</li>
+                           <li>Built the RAG and workflow-automation layer behind memo drafting, with every figure traceable to its exact source page.</li>
+                        </ul>
+                        <div class="experience__tags">
+                           <span>Product Strategy</span>
+                           <span>Roadmap &amp; Delivery</span>
+                           <span>Agentic Systems</span>
+                           <span>RAG</span>
+                           <span>Document AI &amp; OCR</span>
+                           <span>Evals</span>
+                           <span>LangGraph</span>
+                           <span>DSPy</span>
+                           <span>Temporal</span>
+                           <span>Multi-Tenant SaaS</span>
+                           <span>React.js</span>
+                           <span>TypeScript</span>
+                           <span>Python</span>
+                        </div>
+                     </div>
+                  </article>
+
+                  <article class="xp-row">
+                     <div class="xp-row__side">
+                        <span class="experience__duration">9 months</span>
+                        <span class="xp-row__date"><i class="ri-calendar-line"></i> Jun 2024 - Feb 2025</span>
+                        <span class="xp-row__date"><i class="ri-briefcase-line"></i> Full-time</span>
+                     </div>
+                     <div class="xp-row__main">
+                        <h4 class="xp-row__title">Full Stack Developer</h4>
+                        <p class="xp-row__desc">
+                           Led development of Penomo's tokenized finance platform connecting global capital to renewable energy infrastructure. Architected smart contracts for real-world asset tokenization, built RESTful APIs for seamless blockchain integration, and engineered the complete frontend. Implemented KYC verification, real-time WebSocket communication, and cloud deployment on AWS.
+                        </p>
+                        <div class="experience__tags">
+                           <span>React.js</span>
+                           <span>TypeScript</span>
+                           <span>Solidity</span>
+                           <span>Node.js</span>
+                           <span>Hardhat</span>
+                           <span>MongoDB</span>
+                           <span>web3.js</span>
+                           <span>Tokenization</span>
+                           <span>WebSocket</span>
+                           <span>Docker</span>
+                           <span>AWS</span>
+                           <span>IPFS</span>
+                           <span>REST APIs</span>
+                           <span>KYC</span>
+                           <span>Redis</span>
+                        </div>
+                     </div>
+                  </article>
+
+                  <article class="xp-row">
+                     <div class="xp-row__side">
+                        <span class="experience__duration">3 months</span>
+                        <span class="xp-row__date"><i class="ri-calendar-line"></i> Mar 2024 - May 2024</span>
+                        <span class="xp-row__date"><i class="ri-briefcase-line"></i> Internship</span>
+                     </div>
+                     <div class="xp-row__main">
+                        <h4 class="xp-row__title">Full Stack Developer Intern</h4>
+                        <p class="xp-row__desc">
+                           Contributed to the development of Penomo's decentralized application, a platform enabling on-chain capital financing for real-world renewable energy infrastructure through tokenization. Built frontend components, integrated blockchain APIs, and worked with smart contracts in a production environment.
+                        </p>
+                        <div class="experience__tags">
+                           <span>React.js</span>
+                           <span>TypeScript</span>
+                           <span>Solidity</span>
+                           <span>Node.js</span>
+                           <span>Hardhat</span>
+                           <span>MongoDB</span>
+                           <span>web3.js</span>
+                           <span>Tokenization</span>
+                           <span>Docker</span>
+                           <span>IPFS</span>
+                           <span>REST APIs</span>
+                        </div>
+                     </div>
+                  </article>
                </div>
-            </div>
-
-            <div class="xp-list stagger">
-               <article class="xp-row">
-                  <span class="xp-row__ghost" aria-hidden="true">2025</span>
-                  <div class="xp-row__side">
-                     <span class="experience__duration">1 yr 7 mos</span>
-                     <span class="xp-row__date"><i class="ri-calendar-line"></i> Mar 2025 - Sep 2026</span>
-                     <span class="xp-row__date"><i class="ri-briefcase-line"></i> Full-time</span>
-                  </div>
-                  <div class="xp-row__main">
-                     <h4 class="xp-row__title">Product Manager</h4>
-                     <p class="xp-row__desc">
-                        I owned the entire product and roadmap for <strong>CredOS</strong>, Penomo's AI-native operating system for intelligent private credit, and ran delivery end to end, from customer discovery to production, across US and EU with full data residency.
-                     </p>
-                     <ul class="xp-row__points">
-                        <li>Built self-learning agents that improve on real usage, cutting deal sourcing by <strong>70%</strong> and underwriting by <strong>50%</strong>.</li>
-                        <li>Shipped OCR and data-room intelligence that turns teasers, memorandums and full data rooms into structured, queryable deal intelligence.</li>
-                        <li>Built the RAG and workflow-automation layer behind memo drafting, with every figure traceable to its exact source page.</li>
-                     </ul>
-                     <div class="experience__tags">
-                        <span>Product Strategy</span>
-                        <span>Roadmap &amp; Delivery</span>
-                        <span>Agentic Systems</span>
-                        <span>RAG</span>
-                        <span>Document AI &amp; OCR</span>
-                        <span>Evals</span>
-                        <span>LangGraph</span>
-                        <span>DSPy</span>
-                        <span>Temporal</span>
-                        <span>Multi-Tenant SaaS</span>
-                        <span>React.js</span>
-                        <span>TypeScript</span>
-                        <span>Python</span>
-                     </div>
-                  </div>
-               </article>
-
-               <article class="xp-row">
-                  <span class="xp-row__ghost" aria-hidden="true">2024</span>
-                  <div class="xp-row__side">
-                     <span class="experience__duration">9 months</span>
-                     <span class="xp-row__date"><i class="ri-calendar-line"></i> Jun 2024 - Feb 2025</span>
-                     <span class="xp-row__date"><i class="ri-briefcase-line"></i> Full-time</span>
-                  </div>
-                  <div class="xp-row__main">
-                     <h4 class="xp-row__title">Full Stack Developer</h4>
-                     <p class="xp-row__desc">
-                        Led development of Penomo's tokenized finance platform connecting global capital to renewable energy infrastructure. Architected smart contracts for real-world asset tokenization, built RESTful APIs for seamless blockchain integration, and engineered the complete frontend. Implemented KYC verification, real-time WebSocket communication, and cloud deployment on AWS.
-                     </p>
-                     <div class="experience__tags">
-                        <span>React.js</span>
-                        <span>TypeScript</span>
-                        <span>Solidity</span>
-                        <span>Node.js</span>
-                        <span>Hardhat</span>
-                        <span>MongoDB</span>
-                        <span>web3.js</span>
-                        <span>Tokenization</span>
-                        <span>WebSocket</span>
-                        <span>Docker</span>
-                        <span>AWS</span>
-                        <span>IPFS</span>
-                        <span>REST APIs</span>
-                        <span>KYC</span>
-                        <span>Redis</span>
-                     </div>
-                  </div>
-               </article>
-
-               <article class="xp-row">
-                  <span class="xp-row__ghost" aria-hidden="true">2024</span>
-                  <div class="xp-row__side">
-                     <span class="experience__duration">3 months</span>
-                     <span class="xp-row__date"><i class="ri-calendar-line"></i> Mar 2024 - May 2024</span>
-                     <span class="xp-row__date"><i class="ri-briefcase-line"></i> Internship</span>
-                  </div>
-                  <div class="xp-row__main">
-                     <h4 class="xp-row__title">Full Stack Developer Intern</h4>
-                     <p class="xp-row__desc">
-                        Contributed to the development of Penomo's decentralized application, a platform enabling on-chain capital financing for real-world renewable energy infrastructure through tokenization. Built frontend components, integrated blockchain APIs, and worked with smart contracts in a production environment.
-                     </p>
-                     <div class="experience__tags">
-                        <span>React.js</span>
-                        <span>TypeScript</span>
-                        <span>Solidity</span>
-                        <span>Node.js</span>
-                        <span>Hardhat</span>
-                        <span>MongoDB</span>
-                        <span>web3.js</span>
-                        <span>Tokenization</span>
-                        <span>Docker</span>
-                        <span>IPFS</span>
-                        <span>REST APIs</span>
-                     </div>
-                  </div>
-               </article>
-            </div>
+            </article>
 
             <div class="experience__stats stagger">
                <div class="experience__stat">

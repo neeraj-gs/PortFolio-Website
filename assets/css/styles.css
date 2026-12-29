@@ -1180,20 +1180,36 @@ body::after {
 }
 
 /*===============================================================
-   EXPERIENCE — editorial rows inside a floating deck
+   EXPERIENCE — framed employers inside a floating deck
 ===============================================================*/
-.experience__company {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(1.25rem, 3vw, 2rem);
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+/* One framed block per employer. The border is the information: everything
+   inside it happened at that company. The current job is lit, larger and
+   amber-edged; past jobs are neutral and quieter. */
+.job {
+  position: relative;
+  border: 1px solid var(--line-3);
+  border-radius: 24px;
+  background: var(--deep);
+  overflow: hidden;
+}
+.job--now {
+  border: 2px solid var(--amber);
+  background: var(--panel-bg);
+  box-shadow: 0 30px 80px -40px rgba(255, 122, 69, 0.45);
 }
 
-/* A second employer opens its own chapter below the previous one's rows */
-.xp-list + .experience__company {
-  margin-top: clamp(1.5rem, 4vw, 2.5rem);
-  padding-top: clamp(2.5rem, 6vw, 4rem);
-  border-top: 1px solid var(--line-1);
+.job__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+.job--now .job__head { padding-bottom: 0; }
+.job--past .job__head {
+  background: var(--glass);
+  border-bottom: 1px solid var(--line-2);
+  padding-block: clamp(1.1rem, 2.2vw, 1.5rem);
 }
 
 .experience__logo {
@@ -1205,85 +1221,84 @@ body::after {
   display: grid;
   place-items: center;
   border: 1px solid var(--line-2);
-  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.7);
 }
 .experience__logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+.job--past .experience__logo { width: 52px; height: 52px; padding: 6px; border-radius: 14px; }
 
-.experience__company-name {
-  font-size: clamp(2rem, 5.5vw, 3.75rem);
+.job__company {
+  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
   font-weight: var(--fw-black);
   letter-spacing: -0.015em;
-  line-height: 1;
-  margin-bottom: 0.5rem;
+  line-height: 1.05;
 }
+.job--past .job__company { font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: var(--fw-bold); }
 
-.experience__company-desc {
-  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+.job__tagline { color: var(--ink-2); font-size: var(--body); line-height: 1.5; margin-top: 0.3rem; }
+.job--past .job__tagline { font-size: var(--sm); }
+
+.job__when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  font-size: var(--sm);
   color: var(--ink-2);
-  margin-bottom: 0.8rem;
+  white-space: nowrap;
+}
+.job__dates { color: var(--ink-1); font-weight: var(--fw-medium); }
+
+/* Lines up under the company name: padding + logo + gap */
+.job__body {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem);
+  padding-left: calc(clamp(1.25rem, 3vw, 2.25rem) + 72px + clamp(1rem, 2.5vw, 1.75rem));
 }
 
-.experience__meta { display: flex; flex-wrap: wrap; gap: 1rem; }
-.experience__meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--mono);
-  font-size: var(--xs);
-  color: var(--ink-3);
+.experience__before {
+  margin: clamp(2.5rem, 6vw, 4rem) 0 1rem;
+  font-family: var(--display);
+  font-size: var(--h3);
+  font-weight: var(--fw-semi);
+  color: var(--ink-2);
 }
-.experience__meta span i { color: var(--flux); font-size: 0.9rem; }
 
-/*=============== XP ROWS ===============*/
-.xp-list { display: flex; flex-direction: column; }
+/*=============== ROLES — one rail per employer, newest first ===============*/
+.xp-list {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem) 0;
+}
 
 .xp-row {
   position: relative;
   display: grid;
-  grid-template-columns: 230px 1fr;
+  grid-template-columns: 200px minmax(0, 1fr);
   gap: clamp(1.25rem, 3vw, 2.5rem);
-  padding: clamp(1.75rem, 4vw, 2.75rem) 0;
-  border-top: 1px solid var(--line-1);
+  padding: 0 0 clamp(2rem, 4vw, 2.75rem) 1.75rem;
 }
 
-/* Hover halo — an inset glass wash rather than a boxed card */
+/* The rail joins the roles: a promotion path, not three separate jobs */
 .xp-row::before {
   content: '';
   position: absolute;
-  inset: 0.5rem -1.25rem;
-  border-radius: 18px;
-  background: var(--glass);
-  opacity: 0;
-  transition: opacity 0.45s var(--ease);
-  pointer-events: none;
+  left: 4px; top: 1rem; bottom: -0.55rem;
+  width: 1px;
+  background: var(--line-3);
 }
-.xp-row:hover::before { opacity: 1; }
-
-/* Giant ghost year — data as set dressing */
-.xp-row__ghost {
+.xp-row:last-child::before { display: none; }
+.xp-row::after {
+  content: '';
   position: absolute;
-  top: 50%;
-  right: 0;
-  transform: translateY(-50%);
-  font-family: var(--display);
-  font-weight: var(--fw-black);
-  font-size: clamp(3.5rem, 9vw, 7.5rem);
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--line-2);
-  opacity: 0.9;
-  pointer-events: none;
-  user-select: none;
-  transition: -webkit-text-stroke-color 0.4s ease, opacity 0.4s ease;
+  left: 0; top: 0.55rem;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--ink-2);
 }
-.xp-row:hover .xp-row__ghost { -webkit-text-stroke-color: var(--amber-line); }
 
 .xp-row__side {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.55rem;
-  padding-top: 0.3rem;
 }
 
 .xp-row__date {
@@ -1292,20 +1307,20 @@ body::after {
   gap: 0.4rem;
   font-family: var(--mono);
   font-size: var(--xs);
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 .xp-row__date i { color: var(--flux); }
 
-.xp-row__main { position: relative; z-index: 1; min-width: 0; }
+.xp-row__main { min-width: 0; }
 
 .xp-row__title {
-  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
   font-weight: var(--fw-bold);
-  letter-spacing: -0.03em;
-  margin-bottom: 0.7rem;
-  transition: color 0.35s ease;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 0.6rem;
 }
-.xp-row:hover .xp-row__title { color: var(--amber); }
+.job--now .xp-row__title { font-size: clamp(1.3rem, 2.8vw, 1.75rem); }
 
 .xp-row__desc {
   color: var(--ink-2);
@@ -1355,7 +1370,7 @@ body::after {
 .experience__duration {
   padding: 0.18rem 0.65rem;
   background: var(--glass);
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-family: var(--mono);
   font-size: var(--xs);
   border: 1px solid var(--line-2);
@@ -1415,11 +1430,13 @@ body::after {
 }
 
 @media (max-width: 767px) {
-  .xp-row { grid-template-columns: 1fr; gap: 0.9rem; }
+  .xp-row { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; padding-left: 1.4rem; }
   .xp-row__side { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
-  .xp-row__ghost { top: 1.25rem; transform: none; font-size: clamp(2.75rem, 12vw, 4.5rem); opacity: 0.55; }
-  .xp-row::before { inset: 0.4rem -0.75rem; }
-  .experience__company { flex-direction: column; }
+  .job { border-radius: 18px; }
+  .job__head { grid-template-columns: auto minmax(0, 1fr); }
+  .job__when { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 0.75rem; }
+  .job--now .experience__logo { width: 56px; height: 56px; padding: 7px; border-radius: 15px; }
+  .job__body { padding-left: clamp(1.25rem, 3vw, 2.25rem); }
 }
 
 @media (max-width: 480px) {
